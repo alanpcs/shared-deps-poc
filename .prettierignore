@@ -1,0 +1,7 @@
+node_modules
+coverage
+dist
+build
+pnpm-lock.yaml
+.git
+MIGRATION-PLAYBOOK.md

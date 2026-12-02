@@ -1,83 +1,71 @@
 # TypeScript Package POC
 
-## Deploying the package
+## Requirements
 
-In order to deploy the code into the Github NPM package registry, you will need to login in it.
+- Node.js 26
+- pnpm 12
 
-I suggest following the steps from 1 to 6 of this article:
-https://dev.to/dalenguyen/create-your-first-github-package-564f
+## Installing the package
 
-
-## Using yarn to version the package
-
-`yarn version` can be used when deploying a new version during the pipeline process. Some use arguments are `--major`, `--minor` and `--patch` to update the respectively numbers automatically.
-
-## Installing using yarn
-
-`yarn` is not yet fully [supported by github packages](https://help.github.com/en/github/managing-packages-with-github-packages/about-github-packages#supported-clients-and-formats).
-
-In order to use it with `yarn`, do the following:
-
-### Authentication for this scoped repo
-
-In the same folder of package.json, you must have a `.npmrc` file with the
-following:
+This package is published to GitHub Packages under the `@alanpcs` scope. Add a
+`.npmrc` file next to your `package.json`:
 
 ```
 @alanpcs:registry=https://npm.pkg.github.com/
 ```
 
-### Private repos
-
-If the package is published to a private repository, a github [Personal Access
-Token (PAT)](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token)
-will be required for yarn being able to find and install it. In the CI pipelines
-that uses the private package, the `.npmrc` should have the additional line below:
+For private packages, also add an authentication token:
 
 ```
 //npm.pkg.github.com/:_authToken=${MY_GITHUB_TOKEN}
 @alanpcs:registry=https://npm.pkg.github.com/
 ```
 
-This extra line contains the `_authToken` environment variable
-(`MY_GITHUB_TOKEN` in this example) which should have the PAT created above as
-the value.
+The `MY_GITHUB_TOKEN` environment variable must contain a GitHub personal access
+token with permission to read packages.
 
-> Note: The CI pipeline must have an env var with the same name and its value
-> (the PAT) should come from a secret for security reasons.
-
-### Adding the dependency
-
-To add it via yarn:
+Then install it with pnpm:
 
 ```sh
-yarn add @alanpcs/shared-deps-poc
+pnpm add @alanpcs/shared-deps-poc
 ```
 
-If you prefer to edit `package.json` directly:
-```
- "dependencies": {
-    "@alanpcs/shared-deps-poc": "^1.0.4",
-  }
-```
-and then running `yarn --update-checksums`
+or add it manually to `package.json`:
 
-# Contributing
+```json
+"dependencies": {
+  "@alanpcs/shared-deps-poc": "^1.0.4"
+}
+```
 
-## Build project
+## Contributing
+
+Install dependencies:
 
 ```sh
-yarn build
+pnpm install
 ```
 
-## Test pacakge
+Build the project:
 
 ```sh
-yarn test
+pnpm build
 ```
 
-## Deploy package
+Run the tests:
 
 ```sh
-yarn deploy
+pnpm test
 ```
+
+Run every check (format, lint, typecheck, tests, knip, build, audit):
+
+```sh
+pnpm bless
+```
+
+## Releasing
+
+Releases are published from CI. Push a tag in the form `vX.Y.Z`; the publish
+workflow runs the tests and then publishes the package to GitHub Packages using
+the `GITHUB_TOKEN`.

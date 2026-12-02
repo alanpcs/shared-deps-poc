@@ -1,20 +1,14 @@
-import type { JestConfigWithTsJest } from "ts-jest";
+import type { Config } from "jest";
 
-const config: JestConfigWithTsJest = {
-  preset: "ts-jest",
+const config: Config = {
   testEnvironment: "node",
-  extensionsToTreatAsEsm: [".ts"],
   transform: {
-    "^.+\\.ts$": [
-      "ts-jest",
-      {
-        useESM: true,
-      },
-    ],
+    "^.+\\.tsx?$": ["ts-jest", { tsconfig: "tsconfig.test.json" }],
   },
-  moduleNameMapper: {
-    "^(\\.{1,2}/.*)\\.js$": "$1",
-  },
+  collectCoverage: false,
+  collectCoverageFrom: ["src/**/*.ts", "!src/**/*.test.ts", "!src/typings/**"],
+  coverageProvider: "v8",
+  coverageReporters: ["text"],
 };
 
 export default config;

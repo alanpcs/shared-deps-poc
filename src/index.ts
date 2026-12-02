@@ -5,3 +5,4 @@ const hello = (): string => {
 };
 
 export { fibonacci, hello };
+export type { MathFunction } from "./typings";
