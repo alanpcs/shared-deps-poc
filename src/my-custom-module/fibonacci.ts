@@ -1,4 +1,4 @@
-import { MathFunction } from "../typings";
+import type { MathFunction } from "../typings";
 
 export const fibonacci: MathFunction = (n: number): number => {
   const A = (1 + Math.sqrt(5)) / 2;

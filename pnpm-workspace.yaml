@@ -1,0 +1,15 @@
+allowBuilds:
+  "@parcel/watcher": true
+
+minimumReleaseAgeExclude:
+  - globster@1.0.0
+  - knip@6.50.0
+
+overrides:
+  brace-expansion: ^2.1.8
+  glob: ^14.0.6
+  minimatch: ^11.0.8
+
+peerDependencyRules:
+  allowedVersions:
+    "@typescript/native": "7.0.2"
